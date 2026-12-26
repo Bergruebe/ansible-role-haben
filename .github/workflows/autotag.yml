@@ -9,7 +9,7 @@ name: Autotag releases
 on:  # yamllint disable-line rule:truthy
   push:
     branches:
-      - main
+      - master
   workflow_dispatch:
 
 permissions:
