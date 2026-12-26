@@ -8,7 +8,7 @@ on:  # yamllint disable-line rule:truthy
   # Use this to do a dry run from a pull request
   # pull_request:
   schedule:
-    - cron: '30 1 * * *'
+    - cron: '30 1 1 * *'
 
 permissions:
   issues: write
