@@ -58,7 +58,7 @@
     name: "{{ haben_container_network }}"
     driver: bridge
     driver_options: "{{ devture_systemd_docker_base_container_networks_driver_options }}"
-  register: haben_network_creation_result
+  register: haben_network_creation_result_ansible_module
 
 - name: Ensure Haben container network is created via ansible.builtin.command
   when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -68,9 +68,9 @@
       {% if devture_systemd_docker_base_ipv6_enabled %}--ipv6{% endif %}
       {{ devture_systemd_docker_base_container_networks_driver_options_string }}
       {{ haben_container_network }}
-  register: haben_network_creation_result
-  changed_when: haben_network_creation_result.rc == 0
-  failed_when: haben_network_creation_result.rc != 0 and 'already exists' not in haben_network_creation_result.stderr
+  register: haben_network_creation_result_command
+  changed_when: haben_network_creation_result_command.rc == 0
+  failed_when: haben_network_creation_result_command.rc != 0 and 'already exists' not in haben_network_creation_result_command.stderr
 
 - name: Ensure Haben systemd service is present
   ansible.builtin.template:
@@ -79,12 +79,18 @@
     mode: "0644"
   register: haben_systemd_service_result
 
+- name: Determine whether Haben container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Haben needs a restart
   ansible.builtin.set_fact:
     haben_restart_necessary: >-
       {{
         haben_support_files_result.changed | default(false)
-        or haben_systemd_service_result.changed | default(false)
         or haben_container_image_pull_result_ansible_module.changed | default(false)
         or haben_container_image_pull_result_command.changed | default(false)
+        or haben_network_creation_result_ansible_module.changed | default(false)
+        or haben_network_creation_result_command.changed | default(false)
+        or haben_systemd_service_result.changed | default(false)
+        or haben_container_stale | bool
       }}
