@@ -9,7 +9,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-# Project source code URL: https://github.com/firsttris/haben
+# Project source code URL: https://github.com/Speicherstadt/haben
 
 haben_enabled: true
 
@@ -242,7 +242,8 @@ haben_database_migration_url: "{{ haben_database_owner_url if haben_database_app
 #                                                                      #
 ########################################################################
 
-# Signs the sessions. Must be at least 32 characters long.
+# Signs the sessions and encrypts the authenticator keys and recovery codes. Must be at least 32 characters long.
+# Do not change it later, or the encrypted data becomes unreadable.
 haben_environment_variables_better_auth_secret: ""
 
 # Encrypts the ELSTER certificate and stored API keys. Exactly 32 bytes, base64-encoded.
