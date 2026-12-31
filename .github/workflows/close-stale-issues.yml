@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   stale:
-    if: github.repository == 'bergruebe/ansible-role-habe'
+    if: github.repository == 'bergruebe/ansible-role-haben'
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/stale@v10.3.0

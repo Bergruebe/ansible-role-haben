@@ -27,17 +27,17 @@ To enable Haben with this role, add the following configuration to your `vars.ym
 
 ```yaml
 ########################################################################
-#                                                                                                                                            #
-# haben                                                                                                                                 #
-#                                                                                                                                            #
+#                                                                      #
+# haben                                                                #
+#                                                                      #
 ########################################################################
 
 haben_enabled: true
 
 ########################################################################
-#                                                                                                                                            #
-# /haben                                                                                                                                #
-#                                                                                                                                            #
+#                                                                      #
+# /haben                                                               #
+#                                                                      #
 ########################################################################
 ```
 
@@ -87,7 +87,7 @@ haben_database_app_password: YOUR_APP_ROLE_PASSWORD_HERE
 Haben requires two secrets. Add the following configuration to your `vars.yml` file:
 
 ```yaml
-# Signs the sessions, at least 32 characters
+# Signs the sessions and encrypts the data for two-factor authentication, at least 32 characters
 haben_environment_variables_better_auth_secret: YOUR_SECRET_HERE
 
 # Generate it with: openssl rand -base64 32
@@ -95,7 +95,7 @@ haben_environment_variables_haben_encryption_key: YOUR_ENCRYPTION_KEY_HERE
 ```
 
 >[!WARNING]
-> The encryption key protects the ELSTER certificate and stored API keys. Keep a copy in a safe place and do not change it later, or the encrypted data cannot be restored.
+> The first secret protects the authenticator keys and recovery codes, and the encryption key the ELSTER certificate and stored API keys. Keep a copy of both in a safe place and do not change them later, or the encrypted data cannot be restored.
 
 ### Set a fixed setup code (optional)
 

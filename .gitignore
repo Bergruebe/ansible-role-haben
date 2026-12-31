@@ -2,4 +2,6 @@
 
 /var/
 
+molecule/venv
+
 /quellen/
