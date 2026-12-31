@@ -9,7 +9,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-# Project source code URL: https://github.com/firsttris/haben
+# Project source code URL: https://github.com/Speicherstadt/haben
 
 haben_enabled: true
 
@@ -21,7 +21,7 @@ haben_eric_path: "{{ haben_data_path }}/eric"
 haben_eric_log_path: "{{ haben_data_path }}/eric-log"
 
 # renovate: datasource=docker depName=tristanteu/haben versioning=semver
-haben_version: 0.19.1
+haben_version: 0.20.0
 
 haben_uid: ""
 haben_gid: ""
